@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>La compu adivinadora de helados 🍦</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🍨 La compu adivinadora de helados</h1>
+    <p>Ingresa una temperatura y la compu te dirá cuántos helados se venderían. 😎🍦</p>
+
+    <form action="/predecir" method="post" class="card">
+        <label>🌡 Ingresa la temperatura:</label>
+        <input type="number" name="temperatura" step="0.1" required>
+        <button type="submit">Predecir</button>
+    </form>
+
+    {% if resultado is not none %}
+    <div class="card resultado-card">
+        <h2>🤖 Resultado</h2>
+        <p>
+            Si hace <strong>{{ temperatura_ingresada }} grados</strong>,<br>
+            la compu cree que se venderán:
+        </p>
+        <p class="resultado">{{ resultado }} helados 🍦</p>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
